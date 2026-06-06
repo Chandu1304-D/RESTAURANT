@@ -1,0 +1,218 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 25px 0;
+  transition: all var(--transition-normal);
+  background: transparent;
+}
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px 0;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--light-color);
+  letter-spacing: 1px;
+  transition: color var(--transition-normal);
+}
+
+.header.scrolled .logo {
+  color: var(--primary-color);
+}
+
+.logo-dot {
+  color: var(--secondary-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--light-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.header.scrolled .nav-links a {
+  color: var(--dark-color);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--secondary-color);
+}
+
+.header.scrolled .nav-links a:hover,
+.header.scrolled .nav-links a.active {
+  color: var(--primary-color);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--secondary-color);
+  transition: width var(--transition-normal);
+}
+
+.header.scrolled .nav-links a::after {
+  background-color: var(--primary-color);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-btn {
+  position: relative;
+  color: var(--light-color);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+}
+
+.header.scrolled .icon-btn {
+  color: var(--dark-color);
+}
+
+.icon-btn:hover {
+  color: var(--secondary-color);
+}
+
+.header.scrolled .icon-btn:hover {
+  color: var(--primary-color);
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--secondary-color);
+  color: var(--dark-color);
+  font-size: 12px;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header.scrolled .badge {
+  background-color: var(--primary-color);
+  color: var(--light-color);
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--primary-color);
+  color: var(--light-color);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.login-btn:hover {
+  background-color: var(--secondary-color);
+  color: var(--dark-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.header.scrolled .login-btn {
+  background-color: var(--primary-color);
+  color: var(--light-color);
+}
+
+.header.scrolled .login-btn:hover {
+  background-color: var(--dark-color);
+}
+
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  color: var(--light-color);
+}
+
+.header.scrolled .mobile-toggle {
+  color: var(--dark-color);
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--light-color);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 40px;
+    transition: right var(--transition-normal);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    color: var(--dark-color) !important;
+    font-size: 18px;
+  }
+  
+  .header.scrolled .nav-links a {
+    color: var(--dark-color);
+  }
+
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+  }
+
+  .login-btn span {
+    display: none;
+  }
+}

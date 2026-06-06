@@ -1,0 +1,242 @@
+.dashboard-page {
+  background-color: var(--bg-color);
+  min-height: calc(100vh - 80px);
+  padding: 120px 0 60px;
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  background-color: var(--light-color);
+  border-radius: 15px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  position: sticky;
+  top: 100px;
+}
+
+.user-profile-summary {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  background-color: var(--primary-color);
+  color: var(--light-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 auto 15px;
+  font-family: var(--font-heading);
+}
+
+.user-profile-summary h3 {
+  font-size: 18px;
+  color: var(--dark-color);
+  margin-bottom: 5px;
+}
+
+.role-badge {
+  display: inline-block;
+  background-color: rgba(255, 215, 0, 0.2);
+  color: #b8860b;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dashboard-nav {
+  padding: 15px 0;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  background: transparent;
+  color: #666;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all var(--transition-fast);
+  border-left: 3px solid transparent;
+}
+
+.nav-btn:hover {
+  background-color: rgba(0,0,0,0.02);
+  color: var(--primary-color);
+}
+
+.nav-btn.active {
+  background-color: rgba(139, 0, 0, 0.05);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+.logout-btn {
+  margin-top: 15px;
+  color: #d32f2f;
+}
+
+.logout-btn:hover {
+  background-color: rgba(211, 47, 47, 0.05);
+  color: #d32f2f;
+}
+
+/* Main Content */
+.dashboard-content {
+  background-color: var(--light-color);
+  border-radius: 15px;
+  box-shadow: var(--shadow-sm);
+  padding: 40px;
+  min-height: 500px;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.dashboard-header h2 {
+  font-size: 28px;
+  color: var(--dark-color);
+  margin-bottom: 5px;
+}
+
+.dashboard-header p {
+  color: #888;
+}
+
+/* Analytics Stats for Admin */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background-color: var(--bg-color);
+  border-radius: 15px;
+  border: 1px solid var(--gray-light);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(139, 0, 0, 0.1);
+  color: var(--primary-color);
+}
+
+.stat-icon.revenue {
+  background-color: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+}
+
+.stat-icon.reservations {
+  background-color: rgba(25, 118, 210, 0.1);
+  color: #1976d2;
+}
+
+.stat-details h3 {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-family: var(--font-body);
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+
+/* Profile Tab */
+.profile-details {
+  max-width: 500px;
+}
+
+.info-group {
+  margin-bottom: 25px;
+}
+
+.info-group label {
+  display: block;
+  font-size: 13px;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.info-group p {
+  font-size: 16px;
+  color: var(--dark-color);
+  font-weight: 500;
+  padding: 12px 15px;
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  border: 1px solid var(--gray-light);
+}
+
+/* Generic Empty States */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  margin: 0 auto 20px;
+  color: #ccc;
+}
+
+.empty-state h3 {
+  font-size: 22px;
+  color: var(--dark-color);
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #888;
+}
+
+/* Admin Menu Manager */
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+@media (max-width: 992px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+}
